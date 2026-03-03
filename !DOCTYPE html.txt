@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nibrasul Islam and MM Secondary Madrassa Result Portal</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f4f8fc;}
+header{background:#0d6efd;color:#fff;text-align:center;padding:20px;}
+section{padding:30px;text-align:center;}
+.card{background:#fff;max-width:900px;margin:auto;padding:25px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+input{padding:10px;width:70%;margin:10px 0;}
+button{padding:10px 20px;background:#0d6efd;color:#fff;border:none;cursor:pointer;}
+button:hover{background:#084298;}
+table{width:100%;border-collapse:collapse;margin-top:20px;}
+th,td{border:1px solid #ccc;padding:8px;}
+.pass{color:green;font-weight:bold;}
+.fail{color:red;font-weight:bold;}
+.pending{color:orange;font-weight:bold;}
+footer{background:#0d6efd;color:#fff;text-align:center;padding:10px;margin-top:40px;}
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Nibrasul Islam and MM Secondary Madrassa ONLINE RESULT PORTAL</h2>
+<p>Check Result Using Admission Number</p>
+</header>
+
+<section>
+<div class="card">
+<h3>Result Checking Portal</h3>
+<input type="number" id="admno" placeholder="Enter Admission Number">
+<br>
+<button onclick="checkResult()">View Result</button>
+<p id="message"></p>
+</div>
+
+<div class="card hidden" id="resultCard">
+<h3>Official Result Copy</h3>
+<p><b>Name:</b> <span id="name"></span></p>
+<p><b>Class:</b> <span id="class"></span></p>
+<p><b>Admission No:</b> <span id="admission"></span></p>
+
+<table id="marksTable">
+<tr><th>Subject</th><th>Marks</th></tr>
+</table>
+
+<p><b>Total:</b> <span id="total"></span></p>
+<p><b>Status:</b> <span id="status"></span></p>
+<button onclick="window.print()">Print Result</button>
+</div>
+</section>
+
+<footer>
+Created By: Ashraf Yamani, Assistant Professor, Department of Commerce, Ideal College
+</footer>
+
+<script>
+
+const results = {
+
+2011:{name:"ABDULLAH SHAHZAD",class:"1",subjects:{"Thafheem Reading":50,"Thafheem Writing":50,"Duroos Reading":45,"Duroos Writing":48,"Dictation":43,"Deeniyyath":50},total:286,status:"PASS"},
+2012:{name:"ABDULLAH PP",class:"1",subjects:{"Thafheem Reading":20,"Thafheem Writing":43,"Duroos Reading":26,"Duroos Writing":40,"Dictation":31,"Deeniyyath":50},total:210,status:"PASS"},
+2013:{name:"SABITH PP",class:"1",subjects:{"Thafheem Reading":18,"Thafheem Writing":45,"Duroos Reading":20,"Duroos Writing":40,"Dictation":18,"Deeniyyath":40},total:181,status:"PASS"},
+2014:{name:"ZAYAN",class:"1",subjects:{"Thafheem Reading":10,"Thafheem Writing":20,"Duroos Reading":18,"Duroos Writing":25,"Dictation":10,"Deeniyyath":40},total:123,status:"PASS"},
+2015:{name:"ASHIQ POOKKODAN",class:"1",subjects:{"Thafheem Reading":47,"Thafheem Writing":50,"Duroos Reading":36,"Duroos Writing":41,"Dictation":40,"Deeniyyath":50},total:264,status:"PASS"},
+2016:{name:"SWALIH KP",class:"1",subjects:{"Thafheem Reading":50,"Thafheem Writing":49,"Duroos Reading":43,"Duroos Writing":48,"Dictation":37,"Deeniyyath":50},total:277,status:"PASS"},
+2017:{name:"SWALIH B",class:"1",subjects:{"Thafheem Reading":50,"Thafheem Writing":49,"Duroos Reading":39,"Duroos Writing":48,"Dictation":40,"Deeniyyath":50},total:276,status:"FAIL"},
+2018:{name:"HANNAN",class:"1",subjects:{"Thafheem Reading":32,"Thafheem Writing":26,"Duroos Reading":25,"Duroos Writing":35,"Dictation":23,"Deeniyyath":50},total:191,status:"PASS"},
+2019:{name:"HAMRAS",class:"1",subjects:{"Thafheem Reading":20,"Thafheem Writing":25,"Duroos Reading":21,"Duroos Writing":42,"Dictation":18,"Deeniyyath":40},total:166,status:"PASS"},
+2020:{name:"SHAZANA",class:"1",subjects:{"Thafheem Reading":48,"Thafheem Writing":50,"Duroos Reading":36,"Duroos Writing":47,"Dictation":30,"Deeniyyath":50},total:261,status:"PASS"},
+2021:{name:"MILZA",class:"1",subjects:{"Thafheem Reading":50,"Thafheem Writing":48,"Duroos Reading":42,"Duroos Writing":48,"Dictation":40,"Deeniyyath":50},total:278,status:"PASS"},
+2022:{name:"SWAFIYA SHAHREEN",class:"1",subjects:{"Thafheem Reading":28,"Thafheem Writing":50,"Duroos Reading":41,"Duroos Writing":45,"Dictation":28,"Deeniyyath":50},total:242,status:"PASS"},
+2023:{name:"AYSHA MEHVISH",class:"1",subjects:{"Thafheem Reading":49,"Thafheem Writing":50,"Duroos Reading":35,"Duroos Writing":48,"Dictation":39,"Deeniyyath":50},total:271,status:"PASS"},
+2024:{name:"FABEEHA FATHIMA O",class:"1",subjects:{"Thafheem Reading":10,"Thafheem Writing":20,"Duroos Reading":12,"Duroos Writing":25,"Dictation":5,"Deeniyyath":40},total:112,status:"FAIL"},
+2025:{name:"AYSHA HANNA",class:"1",subjects:{"Thafheem Reading":50,"Thafheem Writing":50,"Duroos Reading":50,"Duroos Writing":50,"Dictation":49,"Deeniyyath":50},total:299,status:"PASS"},
+2026:{name:"SHAHAZA P",class:"1",subjects:{"Thafheem Reading":50,"Thafheem Writing":50,"Duroos Reading":50,"Duroos Writing":50,"Dictation":48,"Deeniyyath":50},total:298,status:"PASS"},
+
+1766:{name:"SHAHZAD P",class:"2",subjects:{"Qur'an":48,"Hifz":50,"Fiqh":48,"Aqeeda":50,"Duroos":48,"Lisan":48},total:292,status:"PASS"},
+1750:{name:"MAHIR ZAMAN KP",class:"2",subjects:{"Qur'an":45,"Hifz":40,"Fiqh":46,"Aqeeda":50,"Duroos":40,"Lisan":37},total:258,status:"PASS"},
+1757:{name:"SHAFIN AK",class:"2",subjects:{"Qur'an":46,"Hifz":40,"Fiqh":48,"Aqeeda":50,"Duroos":46,"Lisan":50},total:280,status:"PASS"},
+1759:{name:"SHEZIN KT",class:"2",subjects:{"Qur'an":30,"Hifz":35,"Fiqh":36,"Aqeeda":39,"Duroos":50,"Lisan":32},total:222,status:"PASS"},
+1765:{name:"SHAZA P",class:"2",subjects:{"Qur'an":40,"Hifz":48,"Fiqh":43,"Aqeeda":31,"Duroos":44,"Lisan":47},total:253,status:"PASS"},
+1751:{name:"SHAZA P",class:"2",subjects:{"Qur'an":47,"Hifz":46,"Fiqh":41,"Aqeeda":50,"Duroos":50,"Lisan":44},total:278,status:"PASS"},
+1752:{name:"AZHA KADEEJA KP",class:"2",subjects:{"Qur'an":35,"Hifz":30,"Fiqh":20,"Aqeeda":26,"Duroos":25,"Lisan":30},total:166,status:"PASS"},
+1755:{name:"AYSHA SHAHANAS",class:"2",subjects:{"Qur'an":40,"Hifz":40,"Fiqh":43,"Aqeeda":42,"Duroos":40,"Lisan":48},total:253,status:"PASS"},
+1756:{name:"ZAHRA KP",class:"2",subjects:{"Qur'an":35,"Hifz":35,"Fiqh":42,"Aqeeda":46,"Duroos":37,"Lisan":41},total:236,status:"PASS"},
+1761:{name:"MISBAH P",class:"2",subjects:{"Qur'an":46,"Hifz":50,"Fiqh":45,"Aqeeda":42,"Duroos":46,"Lisan":45},total:274,status:"PASS"},
+
+1672:{name:"MUHAMMED HASHIR ET",class:"3",subjects:{"Qur'an":20,"Hifz":20,"Duroos":29,"Fiqh":20,"Lisan":19,"Aqeeda":18,"Thareeq":35},total:161,status:"PASS"},
+1704:{name:"MUHAMMED KT",class:"3",subjects:{"Qur'an":35,"Hifz":29,"Duroos":32,"Fiqh":38,"Lisan":44,"Aqeeda":25,"Thareeq":23},total:226,status:"PASS"},
+1706:{name:"MUHAMMED IHSAN P",class:"3",subjects:{"Qur'an":34,"Hifz":27,"Duroos":34,"Fiqh":31,"Lisan":28,"Aqeeda":31,"Thareeq":20},total:205,status:"PASS"},
+1711:{name:"MUHAMMED PP",class:"3",subjects:{"Qur'an":40,"Hifz":45,"Duroos":48,"Fiqh":46,"Lisan":40,"Aqeeda":50,"Thareeq":50},total:319,status:"PASS"},
+1732:{name:"MUHAMMED SHINAS P",class:"3",subjects:{"Qur'an":33,"Hifz":27,"Duroos":38,"Fiqh":42,"Lisan":45,"Aqeeda":40,"Thareeq":27},total:252,status:"PASS"},
+1742:{name:"MUSTHAFA KP",class:"3",subjects:{"Qur'an":20,"Hifz":18,"Duroos":38,"Fiqh":28,"Lisan":18,"Aqeeda":21,"Thareeq":18},total:161,status:"PASS"},
+1743:{name:"NUHMAN PP",class:"3",subjects:{"Qur'an":20,"Hifz":20,"Duroos":34,"Fiqh":43,"Lisan":42,"Aqeeda":25,"Thareeq":27},total:211,status:"PASS"},
+1746:{name:"MUHAMMED RABEEH",class:"3",subjects:{"Qur'an":21,"Hifz":18,"Duroos":28,"Fiqh":32,"Lisan":19,"Aqeeda":33,"Thareeq":29},total:180,status:"PASS"},
+1790:{name:"MUHAMMED HAFEEZ",class:"3",subjects:{"Qur'an":22,"Hifz":29,"Duroos":31,"Fiqh":37,"Lisan":26,"Aqeeda":21,"Thareeq":26},total:192,status:"PASS"},
+2040:{name:"FATHIMA SHAHAZA",class:"3",subjects:{"Qur'an":18,"Hifz":18,"Duroos":20,"Fiqh":18,"Lisan":18,"Aqeeda":19,"Thareeq":18},total:129,status:"PASS"},
+2041:{name:"FATHIMA SHABANA T",class:"3",subjects:{"Qur'an":24,"Hifz":23,"Duroos":22,"Fiqh":25,"Lisan":24,"Aqeeda":28,"Thareeq":18},total:164,status:"PASS"},
+1712:{name:"FATHIMA SALVA",class:"3",subjects:{"Qur'an":41,"Hifz":34,"Duroos":50,"Fiqh":41,"Lisan":29,"Aqeeda":41,"Thareeq":44},total:280,status:"PASS"},
+1713:{name:"FATHIMA SANHA PP",class:"3",subjects:{"Qur'an":43,"Hifz":35,"Duroos":48,"Fiqh":40,"Lisan":45,"Aqeeda":45,"Thareeq":48},total:304,status:"PASS"},
+1730:{name:"KADEEJA MINHA KP",class:"3",subjects:{"Qur'an":45,"Hifz":39,"Duroos":50,"Fiqh":44,"Lisan":44,"Aqeeda":50,"Thareeq":43},total:315,status:"PASS"},
+1731:{name:"FATHIMA NIYA P",class:"3",subjects:{"Qur'an":45,"Hifz":46,"Duroos":50,"Fiqh":41,"Lisan":44,"Aqeeda":50,"Thareeq":44},total:320,status:"PASS"},
+1733:{name:"FATHIMA FAIZA ET",class:"3",subjects:{"Qur'an":37,"Hifz":33,"Duroos":44,"Fiqh":46,"Lisan":37,"Aqeeda":31,"Thareeq":28},total:256,status:"PASS"},
+1735:{name:"FAIZA FAZIN P",class:"3",subjects:{"Qur'an":45,"Hifz":44,"Duroos":50,"Fiqh":47,"Lisan":41,"Aqeeda":50,"Thareeq":42},total:319,status:"PASS"},
+1736:{name:"FATHIMA HIDA T",class:"3",subjects:{"Qur'an":41,"Hifz":45,"Duroos":44,"Fiqh":42,"Lisan":39,"Aqeeda":35,"Thareeq":37},total:283,status:"PASS"},
+1737:{name:"AMINA KP",class:"3",subjects:{"Qur'an":29,"Hifz":24,"Duroos":38,"Fiqh":30,"Lisan":33,"Aqeeda":39,"Thareeq":23},total:216,status:"PASS"},
+1738:{name:"FATHIMA SHAMRI T",class:"3",subjects:{"Qur'an":45,"Hifz":44,"Duroos":50,"Fiqh":50,"Lisan":42,"Aqeeda":50,"Thareeq":48},total:329,status:"PASS"},
+1739:{name:"FATHIMA SHIFA",class:"3",subjects:{"Qur'an":43,"Hifz":44,"Duroos":46,"Fiqh":43,"Lisan":40,"Aqeeda":50,"Thareeq":48},total:314,status:"PASS"},
+1793:{name:"SAFREENA SHERIN",class:"3",subjects:{"Qur'an":43,"Hifz":39,"Duroos":48,"Fiqh":45,"Lisan":42,"Aqeeda":48,"Thareeq":40},total:305,status:"PASS"},
+
+1660:{name:"RASIL P",class:"4",subjects:{"Qur'an":49,"Hifz":49,"Aqeeda":44,"Fiqh":50,"Lisan":48,"Thareeq":50,"Duroos":50},total:340,status:"PASS"},
+1674:{name:"SINAN",class:"4",subjects:{"Qur'an":41,"Hifz":40,"Aqeeda":30,"Fiqh":40,"Lisan":22,"Thareeq":30,"Duroos":31},total:234,status:"PASS"},
+1683:{name:"THOYYIB ALAVI",class:"4",subjects:{"Qur'an":40,"Hifz":50,"Aqeeda":18,"Fiqh":35,"Lisan":25,"Thareeq":32,"Duroos":38},total:238,status:"PASS"},
+1698:{name:"MUNEEF",class:"4",subjects:{"Qur'an":44,"Hifz":40,"Aqeeda":40,"Fiqh":45,"Lisan":31,"Thareeq":32,"Duroos":28},total:260,status:"PASS"},
+1700:{name:"UMARUL FAROOQ",class:"4",subjects:{"Qur'an":39,"Hifz":40,"Aqeeda":29,"Fiqh":30,"Lisan":26,"Thareeq":35,"Duroos":28},total:227,status:"PASS"},
+1707:{name:"NISHAD P",class:"4",subjects:{"Qur'an":46,"Hifz":49,"Aqeeda":48,"Fiqh":50,"Lisan":49,"Thareeq":48,"Duroos":50},total:340,status:"PASS"},
+1709:{name:"RAZAN P",class:"4",subjects:{"Qur'an":37,"Hifz":23,"Aqeeda":32,"Fiqh":29,"Lisan":18,"Thareeq":40,"Duroos":38},total:217,status:"PASS"},
+1745:{name:"SHIFIN P",class:"4",subjects:{"Qur'an":50,"Hifz":50,"Aqeeda":49,"Fiqh":50,"Lisan":49,"Thareeq":50,"Duroos":50},total:348,status:"PASS"},
+1781:{name:"AFNAN",class:"4",subjects:{"Qur'an":40,"Hifz":46,"Aqeeda":41,"Fiqh":50,"Lisan":27,"Thareeq":44,"Duroos":48},total:296,status:"PASS"},
+1677:{name:"SAFIYA SHAHMIN",class:"4",subjects:{"Qur'an":39,"Hifz":40,"Aqeeda":23,"Fiqh":24,"Lisan":18,"Thareeq":22,"Duroos":25},total:191,status:"PASS"},
+1760:{name:"HISANA",class:"4",subjects:{"Qur'an":37,"Hifz":40,"Aqeeda":20,"Fiqh":39,"Lisan":32,"Thareeq":30,"Duroos":28},total:226,status:"PASS"},
+1696:{name:"AMNA FATHIMA T",class:"4",subjects:{"Qur'an":46,"Hifz":48,"Aqeeda":48,"Fiqh":43,"Lisan":37,"Thareeq":46,"Duroos":50},total:318,status:"PASS"},
+1699:{name:"AYSHA KP",class:"4",subjects:{"Qur'an":35,"Hifz":31,"Aqeeda":36,"Fiqh":40,"Lisan":19,"Thareeq":28,"Duroos":38},total:227,status:"PASS"},
+1763:{name:"FATHIMA SAFA P",class:"4",subjects:{"Qur'an":45,"Hifz":50,"Aqeeda":49,"Fiqh":50,"Lisan":46,"Thareeq":47,"Duroos":48},total:335,status:"PASS"},
+1703:{name:"HAJARA NAFARIN",class:"4",subjects:{"Qur'an":47,"Hifz":47,"Aqeeda":42,"Fiqh":47,"Lisan":31,"Thareeq":47,"Duroos":50},total:311,status:"PASS"},
+1705:{name:"HAIFA FATHIMA AK",class:"4",subjects:{"Qur'an":45,"Hifz":49,"Aqeeda":49,"Fiqh":50,"Lisan":49,"Thareeq":48,"Duroos":50},total:340,status:"PASS"},
+1715:{name:"FATHIMA RIZA",class:"4",subjects:{"Qur'an":43,"Hifz":50,"Aqeeda":49,"Fiqh":50,"Lisan":36,"Thareeq":46,"Duroos":44},total:318,status:"PASS"},
+1744:{name:"AFRIN P",class:"4",subjects:{"Qur'an":47,"Hifz":47,"Aqeeda":49,"Fiqh":50,"Lisan":47,"Thareeq":50,"Duroos":48},total:338,status:"PASS"},
+1788:{name:"FATHIMA SANEEHA KP",class:"4",subjects:{"Qur'an":41,"Hifz":33,"Aqeeda":20,"Fiqh":23,"Lisan":18,"Thareeq":27,"Duroos":33},total:195,status:"PASS"},
+
+1747:{name:"SAHAL AP",class:"6",subjects:{"Hajar":200,"Qur'an":25,"Hifz":18,"Fiqh":10,"Thareeq":10,"Duroos":10,"Lisan":18},total:91,status:"PASS"},
+1666:{name:"MUEEEN ALI PP",class:"6",subjects:{"Hajar":215,"Qur'an":30,"Hifz":20,"Fiqh":34,"Thareeq":37,"Duroos":25,"Lisan":39},total:185,status:"PASS"},
+1667:{name:"BILAL ET",class:"6",subjects:{"Hajar":209,"Qur'an":47,"Hifz":40,"Fiqh":18,"Thareeq":21,"Duroos":18,"Lisan":18},total:162,status:"PASS"},
+1697:{name:"AMEEN AHMED T",class:"6",subjects:{"Hajar":218,"Qur'an":30,"Hifz":20,"Fiqh":41,"Thareeq":38,"Duroos":29,"Lisan":40},total:198,status:"PASS"},
+1686:{name:"ZUHAIR ET",class:"6",subjects:{"Hajar":209,"Qur'an":35,"Hifz":20,"Fiqh":18,"Thareeq":18,"Duroos":18,"Lisan":18},total:127,status:"PASS"},
+1631:{name:"NASEEM P",class:"6",subjects:{"Hajar":215,"Qur'an":33,"Hifz":25,"Fiqh":28,"Thareeq":26,"Duroos":20,"Lisan":31},total:163,status:"PASS"},
+1632:{name:"RIHAAN",class:"6",subjects:{"Hajar":183,"Qur'an":37,"Hifz":20,"Fiqh":18,"Thareeq":25,"Duroos":18,"Lisan":23},total:141,status:"PASS"},
+1644:{name:"MUHAMMED RINSHAD KP",class:"6",subjects:{"Hajar":205,"Qur'an":30,"Hifz":20,"Fiqh":18,"Thareeq":18,"Duroos":18,"Lisan":18},total:122,status:"PASS"},
+1676:{name:"ADHIL K",class:"6",subjects:{"Hajar":202,"Qur'an":28,"Hifz":20,"Fiqh":18,"Thareeq":18,"Duroos":19,"Lisan":18},total:121,status:"PASS"},
+1783:{name:"SHAHAN",class:"6",subjects:{"Hajar":185,"Qur'an":28,"Hifz":20,"Fiqh":18,"Thareeq":18,"Duroos":18,"Lisan":22},total:124,status:"PASS"},
+1663:{name:"KADEEJA MINNAH KP",class:"6",subjects:{"Hajar":211,"Qur'an":47,"Hifz":35,"Fiqh":42,"Thareeq":48,"Duroos":26,"Lisan":38},total:236,status:"PASS"},
+1665:{name:"RUSHDA PP",class:"6",subjects:{"Hajar":217,"Qur'an":40,"Hifz":35,"Fiqh":24,"Thareeq":37,"Duroos":20,"Lisan":22},total:178,status:"PASS"},
+1641:{name:"AYSHA WAFA KP",class:"6",subjects:{"Hajar":213,"Qur'an":43,"Hifz":38,"Fiqh":24,"Thareeq":21,"Duroos":18,"Lisan":27},total:171,status:"PASS"},
+1653:{name:"BATHOOL P",class:"6",subjects:{"Hajar":203,"Qur'an":25,"Hifz":20,"Fiqh":18,"Thareeq":18,"Duroos":18,"Lisan":18},total:117,status:"PASS"},
+1614:{name:"SHAFNA ET",class:"6",subjects:{"Hajar":198,"Qur'an":25,"Hifz":20,"Fiqh":23,"Thareeq":18,"Duroos":18,"Lisan":33},total:137,status:"PASS"},
+
+1114:{name:"ZIYAD KP",class:"8",subjects:{"Duroos":30,"Thareeq":20,"Lisan":26,"Fiqh":25},total:101,status:"PASS"},
+1117:{name:"MUEEN KP",class:"8",subjects:{"Duroos":32,"Thareeq":28,"Lisan":23,"Fiqh":31},total:114,status:"PASS"},
+1120:{name:"HIJAZ",class:"8",subjects:{"Duroos":36,"Thareeq":35,"Lisan":30,"Fiqh":36},total:137,status:"PASS"},
+1122:{name:"AJSAL P",class:"8",subjects:{"Duroos":32,"Thareeq":30,"Lisan":27,"Fiqh":32},total:121,status:"PASS"},
+1123:{name:"MINHAJ ET",class:"8",subjects:{"Duroos":27,"Thareeq":20,"Lisan":25,"Fiqh":25},total:97,status:"PASS"},
+1125:{name:"RAZEEN",class:"8",subjects:{"Duroos":50,"Thareeq":"ABSENT","Lisan":47,"Fiqh":"ABSENT"},total:97,status:"PENDING"},
+1134:{name:"IRFAN P",class:"8",subjects:{"Duroos":31,"Thareeq":24,"Lisan":31,"Fiqh":36},total:122,status:"PASS"},
+1176:{name:"MUZAMMIL",class:"8",subjects:{"Duroos":26,"Thareeq":18,"Lisan":19,"Fiqh":18},total:81,status:"PASS"},
+1172:{name:"SHIFAN K",class:"8",subjects:{"Duroos":35,"Thareeq":40,"Lisan":43,"Fiqh":38},total:156,status:"PASS"},
+1173:{name:"SHIFAN KK",class:"8",subjects:{"Duroos":32,"Thareeq":25,"Lisan":25,"Fiqh":30},total:112,status:"PASS"},
+1182:{name:"IS'HAQ AMAN",class:"8",subjects:{"Duroos":32,"Thareeq":23,"Lisan":26,"Fiqh":31},total:112,status:"PASS"},
+1113:{name:"SHAZANA P",class:"8",subjects:{"Duroos":42,"Thareeq":41,"Lisan":47,"Fiqh":45},total:175,status:"PASS"},
+1115:{name:"ZIYA ET",class:"8",subjects:{"Duroos":28,"Thareeq":36,"Lisan":21,"Fiqh":33},total:118,status:"PASS"},
+1116:{name:"SANA KP",class:"8",subjects:{"Duroos":31,"Thareeq":37,"Lisan":35,"Fiqh":43},total:146,status:"PASS"},
+1175:{name:"SHIFA",class:"8",subjects:{"Duroos":19,"Thareeq":22,"Lisan":34,"Fiqh":18},total:93,status:"PASS"},
+1178:{name:"SAJLI",class:"8",subjects:{"Duroos":20,"Thareeq":18,"Lisan":29,"Fiqh":18},total:85,status:"PASS"},
+1177:{name:"MUNJITHA",class:"8",subjects:{"Duroos":35,"Thareeq":28,"Lisan":42,"Fiqh":27},total:132,status:"PASS"},
+1174:{name:"AFRAH",class:"8",subjects:{"Duroos":20,"Thareeq":18,"Lisan":18,"Fiqh":18},total:74,status:"PASS"},
+
+1088:{name:"HISHAM AK",class:"9",subjects:{"Thafseer":22,"Lisan":18,"Duroos":20,"Tharikh":19},total:79,status:"PASS"},
+1091:{name:"FAYIS P",class:"9",subjects:{"Thafseer":22,"Lisan":20,"Duroos":28,"Tharikh":21},total:91,status:"PASS"},
+1150:{name:"RISHAD",class:"9",subjects:{"Thafseer":21,"Lisan":20,"Duroos":24,"Tharikh":23},total:88,status:"PASS"},
+1153:{name:"HISHAM M",class:"9",subjects:{"Thafseer":18,"Lisan":18,"Duroos":26,"Tharikh":18},total:80,status:"PASS"},
+1156:{name:"SHANIF",class:"9",subjects:{"Thafseer":20,"Lisan":25,"Duroos":26,"Tharikh":22},total:93,status:"PASS"},
+1157:{name:"NIHAD KK",class:"9",subjects:{"Thafseer":20,"Lisan":20,"Duroos":22,"Tharikh":24},total:86,status:"PASS"},
+1165:{name:"NIHAL",class:"9",subjects:{"Thafseer":20,"Lisan":18,"Duroos":23,"Tharikh":22},total:83,status:"PASS"},
+1171:{name:"SHAHDAN P",class:"9",subjects:{"Thafseer":18,"Lisan":20,"Duroos":25,"Tharikh":21},total:84,status:"PASS"},
+1183:{name:"SHAMLAN KP",class:"9",subjects:{"Thafseer":20,"Lisan":18,"Duroos":25,"Tharikh":21},total:84,status:"PASS"},
+1090:{name:"SHAHANA T",class:"9",subjects:{"Thafseer":18,"Lisan":18,"Duroos":20,"Tharikh":18},total:74,status:"PASS"},
+1094:{name:"RINSHA",class:"9",subjects:{"Thafseer":18,"Lisan":25,"Duroos":26,"Tharikh":24},total:93,status:"PASS"},
+1106:{name:"HANA",class:"9",subjects:{"Thafseer":24,"Lisan":27,"Duroos":32,"Tharikh":24},total:107,status:"PASS"},
+1133:{name:"SHAANA KT",class:"9",subjects:{"Thafseer":24,"Lisan":28,"Duroos":33,"Tharikh":"A"},total:85,status:"PASS"},
+1151:{name:"ARSHIDA",class:"9",subjects:{"Thafseer":20,"Lisan":23,"Duroos":25,"Tharikh":18},total:86,status:"PASS"},
+1152:{name:"SANA",class:"9",subjects:{"Thafseer":20,"Lisan":18,"Duroos":18,"Tharikh":18},total:74,status:"PASS"},
+1154:{name:"SHAHANA K",class:"9",subjects:{"Thafseer":18,"Lisan":25,"Duroos":18,"Tharikh":29},total:90,status:"PASS"},
+1135:{name:"MINHA K",class:"9",subjects:{"Thafseer":18,"Lisan":18,"Duroos":20,"Tharikh":18},total:74,status:"PASS"},
+1158:{name:"SHIFNA",class:"9",subjects:{"Thafseer":18,"Lisan":18,"Duroos":32,"Tharikh":25},total:93,status:"PASS"},
+1159:{name:"SUNAINA",class:"9",subjects:{"Thafseer":18,"Lisan":18,"Duroos":20,"Tharikh":18},total:74,status:"PASS"},
+1162:{name:"NUHA",class:"9",subjects:{"Thafseer":24,"Lisan":22,"Duroos":36,"Tharikh":29},total:111,status:"PASS"},
+1163:{name:"BISMIYA",class:"9",subjects:{"Thafseer":20,"Lisan":19,"Duroos":30,"Tharikh":26},total:95,status:"PASS"},
+1164:{name:"MAHDIYA",class:"9",subjects:{"Thafseer":22,"Lisan":28,"Duroos":31,"Tharikh":29},total:110,status:"PASS"},
+1168:{name:"RAHEEMA",class:"9",subjects:{"Thafseer":38,"Lisan":37,"Duroos":44,"Tharikh":34},total:153,status:"PASS"},
+1170:{name:"FIDA P",class:"9",subjects:{"Thafseer":24,"Lisan":27,"Duroos":39,"Tharikh":43},total:133,status:"PASS"},
+
+1021:{name:"MUHAMMED AMEEN",class:"11",subjects:{"Duroos":30,"Lisan":32,"Fiqh":30,"Thafseer":37},total:129,status:"PASS"},
+1038:{name:"THAHLIYA",class:"11",subjects:{"Duroos":47,"Lisan":44,"Fiqh":45,"Thafseer":46},total:182,status:"PASS"},
+1040:{name:"FATHIMATH MISNA",class:"11",subjects:{"Duroos":45,"Lisan":41,"Fiqh":44,"Thafseer":42},total:172,status:"PASS"},
+1042:{name:"SHAHANA SHERIN",class:"11",subjects:{"Duroos":33,"Lisan":35,"Fiqh":41,"Thafseer":40},total:149,status:"PASS"},
+1079:{name:"RINSHA FEBIN",class:"11",subjects:{"Duroos":49,"Lisan":47,"Fiqh":45,"Thafseer":47},total:188,status:"PASS"},
+1167:{name:"HANNA",class:"11",subjects:{"Duroos":40,"Lisan":35,"Fiqh":41,"Thafseer":40},total:156,status:"PASS"},
+};
+
+function checkResult(){
+let adm=document.getElementById("admno").value;
+let message=document.getElementById("message");
+let resultCard=document.getElementById("resultCard");
+let table=document.getElementById("marksTable");
+table.innerHTML="<tr><th>Subject</th><th>Marks</th></tr>";
+
+if(results[adm]){
+let data=results[adm];
+document.getElementById("name").innerText=data.name;
+document.getElementById("class").innerText=data.class;
+document.getElementById("admission").innerText=adm;
+document.getElementById("total").innerText=data.total;
+
+for(let subject in data.subjects){
+table.innerHTML+="<tr><td>"+subject+"</td><td>"+data.subjects[subject]+"</td></tr>";
+}
+
+let statusSpan=document.getElementById("status");
+statusSpan.innerText=data.status;
+statusSpan.className=data.status=="PASS"?"pass":data.status=="FAIL"?"fail":"pending";
+
+message.innerText="";
+resultCard.classList.remove("hidden");
+}else{
+message.style.color="red";
+message.innerText="Invalid Admission Number. Please check and try again.";
+resultCard.classList.add("hidden");
+}
+}
+
+</script>
+
+</body>
+</html>
